@@ -53,7 +53,13 @@ var g = function(x, y, z) { return x + y + z }
 // must use a library like lodash:
 _.curry(g)(1)(2)(3)
 // essentially the same as scala's `g _ curried`
-
+// the manually coded version would be:
+var curried = function(x) {
+    return function(y) {
+        return function(z) { return x + y + z }
+    }
+}
+curried(1)(2)(3)
 ```
 ## High order functions
 Haskell, scala and JS support passing around and returning functions
