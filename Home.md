@@ -12,13 +12,19 @@ h = g 2 3
 ## Scala
 method
 ```scala
-def g(x: Int, y: Int, z: Int) = x + y + z
+object myModule {
+    def g(x: Int, y: Int, z: Int) = x + y + z
+}
 ```
 function
 ```scala
 val f = (x: Int, z: Int, z: Int) => x + y + z
 ```
-explicit η-expansion
+methods are not values, just object attributes: pros: can have type parameters
+
+functions are values, so they can't have type parameters. pros: they can be passed around and have several useful methods, as `curried`
+
+explicit η-expansion transforms a method into a function:
 ```scala
 g _
 ```
