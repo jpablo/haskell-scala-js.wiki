@@ -93,3 +93,6 @@ x match {
 }
 ```
 ### JS
+Not sure this can be done with vanilla JS
+
+## Product types
