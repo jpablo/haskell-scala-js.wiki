@@ -65,7 +65,23 @@ compose f g = \x -> f (g x)
 ```scala
 def compose[A,B,C](f: B => C, g: A => B) = (x: A) => f(g(x))
 ```
+JS being a dynamic language allows you do pass around whatever the #@!% you want.
 ```javascript
 function compose(f, g) { return function(x) { return f(g(x)) }}
+```
+# Datatypes
+## Sum types
+Sum types are also called tagged unions
+### haskell
+```haskell
+data Sum = A Int | B Bool
+```
+this defines a type `Sum` and two data constructors `A` and `B`
+### scala
+Scala uses sealed traits as sum types
+```scala
+sealed trait Sum
+case class A(a: Int) extends Sum
+case class B(b: Int) extends Sum
 ```
 
