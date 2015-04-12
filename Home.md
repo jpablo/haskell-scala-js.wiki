@@ -20,9 +20,20 @@ val f = (x: Int, z: Int, z: Int) => x + y + z
 ```
 explicit η-expansion
 ```scala
-val gf = g _
+g _
 ```
 ```sbt
-:t gf
+scala> :t g _
 (Int, Int, Int) => Int
+```
+functions can be curried
+```scala
+scala> g _ curried
+res4: Int => (Int => (Int => Int)) = <function1>
+scala> (g _ curried)(1)
+Int => (Int => Int) = <function1>
+scala> (g _ curried)(1)(2)
+Int => Int = <function1>
+scala> (g _ curried)(1)(2)(3)
+Int = 6
 ```
