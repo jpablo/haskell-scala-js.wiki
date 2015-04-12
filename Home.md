@@ -85,5 +85,11 @@ Scala uses sealed traits as sum types
 sealed trait Sum
 case class A(a: Int) extends Sum
 case class B(b: Int) extends Sum
-```
 
+// pattern matching support:
+x match {
+  case A(a) => println("got an A!")
+  case B(b) => println("got a B!")
+}
+```
+### JS
