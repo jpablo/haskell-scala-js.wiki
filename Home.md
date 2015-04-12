@@ -62,9 +62,11 @@ Haskell, scala and JS support passing around and returning functions
 ```haskell
 compose f g = \x -> f (g x)
 ```
+### Scala
 ```scala
 def compose[A,B,C](f: B => C, g: A => B) = (x: A) => f(g(x))
 ```
+### JS
 JS being a dynamic language allows you do pass around whatever the #@!% you want.
 ```javascript
 function compose(f, g) { return function(x) { return f(g(x)) }}
