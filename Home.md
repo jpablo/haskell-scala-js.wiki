@@ -102,12 +102,13 @@ data Vector = Vector { x::Float, y :: Float }
 ```
 ### scala
 ```scala
-class Vector(val x: Float, val y: Float)
+case class Vector(val x: Float, val y: Float)
 ```
 
 ### JS
 ```javascript
 function Vector(x, y) {
+  if(!(this instanceof Vector) ) return new Vector(x,y);
   this.x = x;
   this.y = y;
 }
