@@ -116,12 +116,12 @@ function Vector(x, y) {
 ## Parametrized datatypes
 haskell
 ```haskell
-data Maybe a = Nothing | Just a
+data Option a = Some a | None
 ```
 scala
 ```scala
-sealed trait Maybe[A]
-case object Nothing extends Maybe[Any]
-case class Just[A](a: A) extends Maybe[A]
+sealed trait Option[+A]
+case class Some[+A](a: A) extends Option[A]
+case object None extends Option[Nothing]
 ```
 
