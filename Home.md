@@ -112,6 +112,16 @@ function Vector(x, y) {
   this.x = x;
   this.y = y;
 }
-
+```
+## Parametrized datatypes
+haskell
+```haskell
+data Maybe a = Nothing | Just a
+```
+scala
+```scala
+sealed trait Maybe[A]
+case object Nothing extends Maybe[Any]
+case class Just[A](a: A) extends Maybe[A]
 ```
 
