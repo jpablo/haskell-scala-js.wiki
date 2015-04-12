@@ -52,11 +52,11 @@ var g = function(x, y, z) { return x + y + z }
 // no currying in the language or std library
 // must use a library like lodash:
 _.curry(g)(1)(2)(3)
-// essentially the same as scala's `g _`
+// essentially the same as scala's `g _ curried`
 
 ```
 ## High order functions
-Both haskell and scala support passing around and returning functions
+Haskell, scala and JS support passing around and returning functions
 
 ### Haskell
 ```haskell
@@ -64,5 +64,8 @@ compose f g = \x -> f (g x)
 ```
 ```scala
 def compose[A,B,C](f: B => C, g: A => B) = (x: A) => f(g(x))
+```
+```javascript
+function compose(f, g) { return function(x) { return f(g(x)) }}
 ```
 
