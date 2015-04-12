@@ -5,7 +5,7 @@ g :: Int -> Int -> Int -> Int
 g x y z = x + y + z
 ```
 ### Currying
-All functions hare curried in haskell
+All functions are curried in haskell
 ```haskell
 h :: Int -> Int
 h = g 2 3
@@ -44,7 +44,25 @@ Int => Int = <function1>
 scala> (g _ curried)(1)(2)(3)
 Int = 6
 ```
+### JS
+```javascript
+function g(x, y, z) { return x + y + z }
+// or 
+var g = function(x, y, z) { return x + y + z }
+// no currying in the language or std library
+// must use a library like lodash:
+_.curry(g)(1)(2)(3)
+// essentially the same as scala's `g _`
 
-### High order functions
+```
+## High order functions
 Both haskell and scala support passing around and returning functions
+
+### Haskell
+```haskell
+compose f g = \x -> f (g x)
+```
+```scala
+def compose[A,B,C](f: B => C, g: A => B) = (x: A) => f(g(x))
+```
 
