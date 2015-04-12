@@ -96,3 +96,21 @@ x match {
 Not sure this can be done with vanilla JS
 
 ## Product types
+### haskell
+```haskell
+data Vector = Vector { x::Float, y :: Float }
+```
+### scala
+```scala
+class Vector(val x: Float, val y: Float)
+```
+
+### JS
+```javascript
+function Vector(x, y) {
+  this.x = x;
+  this.y = y;
+}
+
+```
+
