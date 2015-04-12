@@ -4,7 +4,8 @@
 g :: Int -> Int -> Int -> Int
 g x y z = x + y + z
 ```
-Currying
+### Currying
+All functions hare curried in haskell
 ```haskell
 h :: Int -> Int
 h = g 2 3
@@ -43,3 +44,7 @@ Int => Int = <function1>
 scala> (g _ curried)(1)(2)(3)
 Int = 6
 ```
+
+### High order functions
+Both haskell and scala support passing around and returning functions
+
