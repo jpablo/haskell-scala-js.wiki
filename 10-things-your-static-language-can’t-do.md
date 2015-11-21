@@ -52,5 +52,8 @@ val array = "a string" :: new Date :: 666 :: HNil
 ```
 now we can map the list values using four little polymorphic function:
 ```scala
-array.map(foo).toList.foreach(println)
+scala> array.map(foo).toList.foreach(println)
+1
+2
+3
 ```
