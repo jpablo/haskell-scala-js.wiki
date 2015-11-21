@@ -1,0 +1,30 @@
+# 10 things your static language can’t do
+## Challenge accepted!
+
+This blog entry 
+http://melix.github.io/blog/2014/12/10-things-static-cant-do.html
+claims to show 10 things static languages can't do.
+
+In reality the article mostly compares Java vs Groovy, but nevertheless seems like a fun challenge.
+
+Let's see how far we can go with Scala + a little bit of shapeless.
+
+### 10. OOP done right.
+I'll skip this one as not relevant to the current discussion.
+
+### 9. Multimethods
+It is claimed that given the following code, groovy will print `1, 2, 3`, as opposed to java which prints `3, 3, 3`
+```java
+public static int foo(String o) { return 1; }
+public static int foo(Date o) { return 2; }
+public static int foo(Object o) { return 3; }
+
+public static void main(String[] args) {
+    Object[] array = new Object[] { "a string", new Date(), 666 };
+    for (Object o : array) {
+        System.out.println(foo(o));
+    }
+}
+```
+I'll reformulate this challenge as:
+> Create a list of elements of different types, and then using a for loop iterate over the elements, apply an arbitrary function and print the result
