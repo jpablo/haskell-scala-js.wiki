@@ -140,12 +140,9 @@ Now a generic function that works with HasName instances
 def printName[T](v: T)(implicit ev: HasName[T]) = println(ev.getName(v))
 ```
 ```scala
-scala>printName(new Cat)
-Cat
-scala>printName(new Duck)
-Duck
-scala>printName(new { def getName = "anonymous" })
-anonymous
+printName(new Cat)
+printName(new Duck)
+printName(new { def getName = "anonymous" })
 ```
 
 finally we need a `Poly1` to been able to map printName onto the HList  
@@ -153,7 +150,68 @@ finally we need a `Poly1` to been able to map printName onto the HList
 ```scala
 object bar extends Poly1 { implicit def hasName[T: HasName] = at[T](printName(_)) }
 
-scala> (new Cat :: new Duck :: HNil) map bar
-Cat
-Duck
+(new Cat :: new Duck :: HNil) map bar
 ```
+
+### 7. Respond to non-existing methods
+In Groovy land that is done by generating a new method at runtime. 
+
+Not sure something like that can be done with Scala, although there are several alternatives can might or might not
+be enough depending on the exact use case. The next few items are related to this.
+
+### 6. Mocking and monkey-patching
+ 
+In Groovy (and most dynamic languages) one can add, remove or modify methods at runtime.
+ 
+In scala adding methods is extremely simple:
+ 
+```scala
+implicit class DuckOps(d: Duck) { def quack = "quack!!" }
+val d = new Duck
+d.quack == "quack!!"
+```
+The method `quack` was not added to `Duck` but for the programmers perspective it looks very similar.
+
+Now, removing and overriding is a different issue. Not sure it can be done at all. (maybe with macros?)
+
+### 5. Dynamic objects
+
+Here the article refers to the `Expando` object:
+```groovy
+def p = new Expando()
+p.name = 'Cédric'
+p.sayHello = { println "Hello $name" }
+p.sayHello()
+```
+
+Scala has a `Dynamic` trait that can be used to achieve similar functionality (only attributes shown here):
+``` scala
+class A extends Dynamic {
+  private val map = new mutable.HashMap[String, Any]
+  def selectDynamic(name: String): Any = { map(name) }
+  def updateDynamic(name:String)(value: Any) = { map(name) = value }
+}
+
+val a = new A
+a.x = 1
+```
+
+One problem with this simple implementation is that `a.x` has type `Any` and not `Int`. 
+
+I guess this could be fixed by capturing the runtime type on `updateDynamic`, and having a mapping between names 
+and (type, value) so that we can cast it back to the proper type on `selectDynamic`.
+
+### 4. Scripting
+Scala (and many static languages) can be scripted.
+
+### 3. Runtime coercion
+This is similar to #6, and can be solved using implicit conversions again.
+Given types `A` and `B`, an implicit conversion from `A` to `B` 
+is a function `implicit def a2b(a: A): B = ...`
+
+### 2. Dynamic binding
+This is a little bit unclear to me, so I won't comment anything.
+
+### 1. Mixed mode compilation
+I don't think Scala can do something like this. On the other hand, this doesn't look like a dynamic language 
+feature to me, but rather a (powerful) Groovy characteristic
