@@ -150,10 +150,12 @@ scala> printName(new { def getName = "anonymous" })
 anonymous
 ```
 
-finally we need a `Poly1` to been able to map printName onto the HList. We'll reuse our `printName` function.  
+finally we need a `Poly1` to be able to map over the HList. We'll reuse our `printName` function.  
 
 ```scala
-object bar extends Poly1 { implicit def hasName[T: HasName] = at[T](printName(_)) }
+object bar extends Poly1 { 
+  implicit def hasName[T: HasName] = at[T](printName(_)) 
+}
 
 (new Cat :: new Duck :: HNil) map bar
 ```
