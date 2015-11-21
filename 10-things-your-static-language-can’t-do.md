@@ -140,11 +140,11 @@ Now a generic function that works with HasName instances
 def printName[T](v: T)(implicit ev: HasName[T]) = println(ev.getName(v))
 ```
 ```scala
-scala>   printName(new Cat)
+scala>printName(new Cat)
 Cat
-scala>   printName(new Duck)
+scala>printName(new Duck)
 Duck
-scala>   printName(new { def getName = "anonymous" })
+scala>printName(new { def getName = "anonymous" })
 anonymous
 ```
 
@@ -153,5 +153,7 @@ finally we need a `Poly1` to been able to map printName onto the HList
 ```scala
 object bar extends Poly1 { implicit def hasName[T: HasName] = at[T](printName(_)) }
 
-(new Cat :: new Duck :: HNil) map bar
+scala> (new Cat :: new Duck :: HNil) map bar
+Cat
+Duck
 ```
