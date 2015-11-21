@@ -33,9 +33,10 @@ I'll reformulate this challenge as:
 
 ```scala
 import shapeless._
-  object foo extends Poly1 {
-    implicit def caseString    = at[String](o ⇒ 1)
-    implicit def caseDate      = at[Date](o ⇒ 2)
-    implicit def caseObject[T] = at[T](o ⇒ 3)
-  }
+
+object foo extends Poly1 {
+  implicit def caseString    = at[String](o ⇒ 1)
+  implicit def caseDate      = at[Date](o ⇒ 2)
+  implicit def caseObject[T] = at[T](o ⇒ 3)
+}
 ```
