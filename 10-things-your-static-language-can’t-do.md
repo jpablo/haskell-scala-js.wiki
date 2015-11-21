@@ -1,7 +1,7 @@
 # 10 things your static language can’t do
 ## Challenge accepted!
 
-This blog entry 
+Cédric Champeau wrote an interesting blog entry 
 http://melix.github.io/blog/2014/12/10-things-static-cant-do.html
 claims to show 10 things static languages can't do.
 
@@ -157,13 +157,15 @@ object bar extends Poly1 {
   implicit def hasName[T: HasName] = at[T](printName(_)) 
 }
 
-(new Cat :: new Duck :: HNil) map bar
+scala> (new Cat :: new Duck :: HNil) map bar
+Cat
+Duck
 ```
 
 ### 7. Respond to non-existing methods
 In Groovy land that is done by generating a new method at runtime. 
 
-Not sure something like that can be done with Scala, although there are several alternatives can might or might not
+Not sure something like that can be done with Scala, although there are several alternatives that might or might not
 be enough depending on the exact use case. The next few items are related to this.
 
 ### 6. Mocking and monkey-patching
