@@ -53,7 +53,7 @@ Now let's put some values in a HList (to preserve type information):
 ```scala
 val array = "a string" :: new Date :: 666 :: HNil
 ```
-now we can map the list values using four little polymorphic function:
+we can map the list values using our little polymorphic function:
 ```scala
 scala> array.map(foo).toList.foreach(println)
 1
@@ -122,7 +122,7 @@ No need to manually cast, as we are saying upfront that the list will only have 
 #### Type Classes
 Another approach is use Type Classes
 
-First let's define a trait that defines the method getName. This is the type class
+First let's define a trait with the required method `getName`. This is the type class
 ```scala
 trait HasName[T] { 
   def getName(t: T): String 
@@ -136,19 +136,21 @@ implicit val catHasName =  new HasName[Cat]  { def getName(t: Cat) = t.getName }
 implicit val hasGetName =  new HasName[hasGetName]  { def getName(t: hasGetName)  = t.getName }
 ```
 
-
-Now a generic function that works with HasName instances
+To make it a bit clearer let's create a standalone generic function that works with HasName instances
 
 ```scala
 def printName[T](v: T)(implicit ev: HasName[T]) = println(ev.getName(v))
 ```
 ```scala
-printName(new Cat)
-printName(new Duck)
-printName(new { def getName = "anonymous" })
+scala> printName(new Cat)
+Cat
+scala> printName(new Duck)
+Duck
+scala> printName(new { def getName = "anonymous" })
+anonymous
 ```
 
-finally we need a `Poly1` to been able to map printName onto the HList  
+finally we need a `Poly1` to been able to map printName onto the HList. We'll reuse our `printName` function.  
 
 ```scala
 object bar extends Poly1 { implicit def hasName[T: HasName] = at[T](printName(_)) }
