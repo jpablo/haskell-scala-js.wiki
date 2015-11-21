@@ -31,6 +31,8 @@ I'll reformulate this challenge as:
 > and then using a for loop iterate over the elements, 
 > apply an arbitrary function and print the result
 
+First let's define a polymorphic function object using shapeless `Poly1`
+
 ```scala
 import shapeless._
 
@@ -39,4 +41,16 @@ object foo extends Poly1 {
   implicit def caseDate      = at[Date](o ⇒ 2)
   implicit def caseObject[T] = at[T](o ⇒ 3)
 }
+
+  foo("a")      == 1
+  foo(new Date) == 2
+  foo(new {})   == 3
+```
+Now let's put some values in a HList (to preserve type information):
+```
+val array = "a string" :: new Date :: 666 :: HNil
+```
+now we can map the list values using four little polymorphic function:
+```
+array.map(foo).toList.foreach(println)
 ```
