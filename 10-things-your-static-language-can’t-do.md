@@ -57,3 +57,58 @@ scala> array.map(foo).toList.foreach(println)
 2
 3
 ```
+
+### 8. Duck typing
+Groovy example:
+```groovy
+class Duck {
+   String getName() { 'Duck' }
+}
+class Cat {
+   String getName() { 'Cat' }
+}
+
+def list = [cat, duck]
+list.each { obj ->
+   println obj.getName()
+}
+```
+will print "Cat Duck"
+
+
+There are several ways to solve that problem in Scala.
+
+Let's define the classes first:
+
+``` scala
+  class Duck { def getName = "Duck" }
+  class Cat  { def getName = "Cat" }
+```
+
+
+#### Structural typing
+
+```
+  // we'll use reflective calls!
+  import scala.language.reflectiveCalls
+
+  // using structural typing
+  type hasGetName = { def getName: String }
+
+```
+
+this define a type alias for things that have a `getName: String` method.
+
+The first approach is using run time casting:
+```
+List(new Cat, new Duck) foreach { obj ⇒ println(obj.asInstanceOf[hasGetName].getName) }
+```
+
+Here `List(new Cat, new Duck)` has the type `List[Any]` (due to Scala's type unification). So in order to being able
+to call the method getName we need to cast it to the proper type.
+
+A better approach is this:
+```
+List[hasGetName](new Cat, new Duck) foreach { obj ⇒ println(obj.getName) }
+```
+No need to manually cast, as we are saying upfront that the list will only have `hasGetName` elements.
