@@ -27,4 +27,6 @@ public static void main(String[] args) {
 }
 ```
 I'll reformulate this challenge as:
-> Create a list of elements of different types, and then using a for loop iterate over the elements, apply an arbitrary function and print the result
+> Create a list of elements of different types, 
+> and then using a for loop iterate over the elements, 
+> apply an arbitrary function and print the result
