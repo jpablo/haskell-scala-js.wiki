@@ -101,7 +101,9 @@ this define a type alias for things that have a `getName: String` method.
 
 The first approach is using run time casting:
 ```
-List(new Cat, new Duck) foreach { obj ⇒ println(obj.asInstanceOf[hasGetName].getName) }
+List(new Cat, new Duck) foreach { obj ⇒ 
+  println(obj.asInstanceOf[hasGetName].getName) 
+}
 ```
 
 Here `List(new Cat, new Duck)` has the type `List[Any]` (due to Scala's type unification). So in order to being able
@@ -112,3 +114,41 @@ A better approach is this:
 List[hasGetName](new Cat, new Duck) foreach { obj ⇒ println(obj.getName) }
 ```
 No need to manually cast, as we are saying upfront that the list will only have `hasGetName` elements.
+
+
+#### Type Classes
+Another approach is use Type Classes
+
+First let's define a trait that defines the method getName. This is the type class
+```scala
+trait HasName[T] { 
+  def getName(t: T): String 
+}
+```
+
+Now let's define a few instances:
+```scala
+implicit val duckHasName = new HasName[Duck] { def getName(t: Duck) = t.getName }
+implicit val catHasName =  new HasName[Cat]  { def getName(t: Cat) = t.getName }
+implicit val hasGetName =  new HasName[hasGetName]  { def getName(t: hasGetName)  = t.getName }
+```
+
+
+Now a generic function that works with HasName instances
+
+```scala
+def printName[T](v: T)(implicit ev: HasName[T]) = println(ev.getName(v))
+```
+```scala
+printName(new Cat)
+printName(new Duck)
+printName(new { def getName = "anonymous" })
+```
+
+finally we need a `Poly1` to been able to map printName onto the HList  
+
+```scala
+object bar extends Poly1 { implicit def hasName[T: HasName] = at[T](printName(_)) }
+
+(new Cat :: new Duck :: HNil) map bar
+```
