@@ -28,7 +28,7 @@ public static void main(String[] args) {
 ```
 I'll reformulate this challenge as:
 > Create a list of elements of different types, 
-> and then using a for loop iterate over the elements, 
+> and then using a for loop to iterate over the elements, 
 > apply an arbitrary function and print the result
 
 First let's define a polymorphic function object using shapeless `Poly1`
@@ -42,9 +42,12 @@ object foo extends Poly1 {
   implicit def caseObject[T] = at[T](o ⇒ 3)
 }
 
-  foo("a")      == 1
-  foo(new Date) == 2
-  foo(new {})   == 3
+scala> foo("a")
+Int = 1
+scala> foo(new Date)
+Int = 2
+scala> foo(new {})
+Int = 3
 ```
 Now let's put some values in a HList (to preserve type information):
 ```scala
