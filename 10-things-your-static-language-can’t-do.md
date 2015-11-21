@@ -81,26 +81,26 @@ There are several ways to solve that problem in Scala.
 Let's define the classes first:
 
 ``` scala
-  class Duck { def getName = "Duck" }
-  class Cat  { def getName = "Cat" }
+class Duck { def getName = "Duck" }
+class Cat  { def getName = "Cat" }
 ```
 
 
 #### Structural typing
 
-```
-  // we'll use reflective calls!
-  import scala.language.reflectiveCalls
+```scala
+// we'll use reflective calls!
+import scala.language.reflectiveCalls
 
-  // using structural typing
-  type hasGetName = { def getName: String }
+// using structural typing
+type hasGetName = { def getName: String }
 
 ```
 
 this define a type alias for things that have a `getName: String` method.
 
 The first approach is using run time casting:
-```
+```scala
 List(new Cat, new Duck) foreach { obj ⇒ 
   println(obj.asInstanceOf[hasGetName].getName) 
 }
@@ -110,7 +110,7 @@ Here `List(new Cat, new Duck)` has the type `List[Any]` (due to Scala's type uni
 to call the method getName we need to cast it to the proper type.
 
 A better approach is this:
-```
+```scala
 List[hasGetName](new Cat, new Duck) foreach { obj ⇒ println(obj.getName) }
 ```
 No need to manually cast, as we are saying upfront that the list will only have `hasGetName` elements.
