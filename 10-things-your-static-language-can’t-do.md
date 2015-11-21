@@ -2,8 +2,9 @@
 ## Challenge accepted!
 
 Cédric Champeau wrote an interesting blog entry 
-http://melix.github.io/blog/2014/12/10-things-static-cant-do.html
-claims to show 10 things static languages can't do.
+http://melix.github.io/blog/2014/12/10-things-static-cant-do.html.
+
+The article claims to show 10 things static languages can't do.
 
 In reality the article mostly compares Java vs Groovy, but nevertheless seems like a fun challenge.
 
