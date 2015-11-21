@@ -47,10 +47,10 @@ object foo extends Poly1 {
   foo(new {})   == 3
 ```
 Now let's put some values in a HList (to preserve type information):
-```
+```scala
 val array = "a string" :: new Date :: 666 :: HNil
 ```
 now we can map the list values using four little polymorphic function:
-```
+```scala
 array.map(foo).toList.foreach(println)
 ```
