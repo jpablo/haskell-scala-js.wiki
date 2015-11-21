@@ -30,3 +30,12 @@ I'll reformulate this challenge as:
 > Create a list of elements of different types, 
 > and then using a for loop iterate over the elements, 
 > apply an arbitrary function and print the result
+
+```scala
+import shapeless._
+  object foo extends Poly1 {
+    implicit def caseString    = at[String](o ⇒ 1)
+    implicit def caseDate      = at[Date](o ⇒ 2)
+    implicit def caseObject[T] = at[T](o ⇒ 3)
+  }
+```
